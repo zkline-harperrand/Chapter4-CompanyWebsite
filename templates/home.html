@@ -1,0 +1,20 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block content%}
+
+<h1>Company Home Page</h1>
+<p>Where the work is done.</p>
+
+<p>The current date is {% now "DATETIME_FORMAT" %}</p>
+
+<h4>Currently: {{inventory_list|length}} items in the inventory</h4>
+{% for item in inventory_list %}
+    <p>{{ item }}</p>
+{% endfor %}
+
+<p>{{ greetings | title }}</p>
+
+{% comment %} This is a comment in the template. {% endcomment %}
+
+{% endblock %}
